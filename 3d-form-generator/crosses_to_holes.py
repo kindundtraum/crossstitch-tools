@@ -18,21 +18,30 @@ def expand_stitches(stitches):
                 
     return holes
 
-def print_openscad_matrix(matrix, name="hole_pattern"):
+def print_openscad_matrix(matrix, vertical_rotation, name="hole_pattern"):
     print(f"{name} = [")
     for row in matrix:
-        row_str = ", ".join(str(x) for x in row)
+        row_str = ""
+        if vertical_rotation:
+            row_str = ", ".join(str(x) for x in row[::-1])
+        else:
+            row_str = ", ".join(str(x) for x in row)
         print(f"    [{row_str}],")
     print("];")
 
 if __name__ == "__main__":
+    # Отразить по вертикали
+    vertical_rotation = True
+
     # Матрица крестиков
     #   1 - есть крестик
     #   0 - крестика нет
     stitch_pattern = [
-        [0, 0, 1, 0, 0],
-        [0, 1, 1, 1, 0],
-        [1, 1, 1, 1, 1],
+        [1, 0, 0],
+        [1, 1, 0],
+        [1, 1, 1],
+        [1, 1, 0],
+        [1, 0, 0],
     ]
 
     print("Исходный шаблон (крестики):")
@@ -44,4 +53,4 @@ if __name__ == "__main__":
     print("\n" + "="*40)
     print("Готовый массив для OpenSCAD:")
     print("="*40)
-    print_openscad_matrix(expanded)
+    print_openscad_matrix(expanded, vertical_rotation)
