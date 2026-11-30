@@ -4,6 +4,10 @@
 
 ## Список инструментов
 
-[Скрипт для подсчёта расхода нитей](threads-counter/README.MD)
+[Скрипт для подсчёта расхода нитей (дизайнерам схем)](threads-counter/README.MD)
 
 [Скрипт для генерации 3D-моделей заготовок](3d-form-generator/README.MD)
+
+# См. также
+
+[Модельки на MakerWorld](https://makerworld.com/ru/@kindundtraum/upload)
