@@ -18,7 +18,7 @@ def expand_stitches(stitches):
                 
     return holes
 
-def print_openscad_matrix(matrix, vertical_rotation, name="hole_pattern"):
+def print_openscad_matrix(matrix, vertical_rotation, name="pattern"):
     print(f"{name} = [")
     for row in matrix:
         row_str = ""
